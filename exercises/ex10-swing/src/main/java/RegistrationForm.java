@@ -1,4 +1,9 @@
+import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -26,19 +31,42 @@ import javax.swing.SwingUtilities;
 public class RegistrationForm {
 
   /**
-   * Builds the form panel. Change the layout here — the components you need are
-   * all present, but they are arranged in a single row rather than stacked.
+   * Builds the form panel.
    *
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel fields = new JPanel(new GridBagLayout());
+    GridBagConstraints cell = new GridBagConstraints();
+    cell.insets = new Insets(2, 4, 2, 4);
+    cell.anchor = GridBagConstraints.LINE_START;
+
+    JTextField firstName = new JTextField(12);
+    JLabel firstNameLabel = new JLabel("First name:");
+    firstNameLabel.setLabelFor(firstName);
+    cell.gridx = 0;
+    cell.gridy = 0;
+    fields.add(firstNameLabel, cell);
+    cell.gridx = 1;
+    fields.add(firstName, cell);
+
+    JTextField lastName = new JTextField(12);
+    JLabel lastNameLabel = new JLabel("Last name:");
+    lastNameLabel.setLabelFor(lastName);
+    cell.gridx = 0;
+    cell.gridy = 1;
+    fields.add(lastNameLabel, cell);
+    cell.gridx = 1;
+    fields.add(lastName, cell);
+
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 2));
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+
+    JPanel panel = new JPanel(new BorderLayout());
+    panel.setBorder(BorderFactory.createEmptyBorder(10, 16, 10, 16));
+    panel.add(fields, BorderLayout.CENTER);
+    panel.add(buttons, BorderLayout.PAGE_END);
     return panel;
   }
 
